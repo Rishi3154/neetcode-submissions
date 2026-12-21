@@ -1,10 +1,17 @@
+from collections import defaultdict
+
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
         
-        freq= defaultdict(list)
+        group = defaultdict(list)
 
-        for s in strs:
-            sorted_s = "".join(sorted(s))
-            freq[sorted_s].append(s)
+        for word in strs:
 
-        return list(freq.values())
+            keys = "".join(sorted(word))
+
+            group[keys].append(word)
+
+        return list(group.values())
+
+
+
